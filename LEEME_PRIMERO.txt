@@ -1,0 +1,67 @@
+PROYECTO: JS ADICIONAL - CRUD Y PAGINADOR
+
+CONTENIDO
+1) backend/: API REST de estudiantes con Node.js, Express y MySQL.
+2) frontend/: interfaz React para registrar, listar, editar y eliminar estudiantes.
+3) paginador/: ejercicio de paginación de empleados con PHP, MySQL y AJAX (Fetch API).
+4) output/capturas/: carpeta para guardar las evidencias de ejecución.
+5) documentacion/: informe en Word y PDF.
+
+REQUISITOS
+- Node.js LTS y npm.
+- MySQL 8 o compatible (MySQL Workbench opcional).
+- PHP 8+ con extensiones PDO y pdo_mysql; XAMPP facilita Apache + PHP + MySQL.
+- Navegador actualizado.
+
+A. EJECUTAR CRUD (BACKEND + FRONTEND)
+1. Instale e inicie MySQL.
+2. Abra MySQL Workbench o la consola de MySQL y ejecute el archivo backend/sql/universidad.sql.
+   Esto crea la base universidad, la tabla estudiantes y dos registros de prueba.
+3. Abra una terminal en la carpeta backend.
+4. Copie .env.example como .env. En Windows PowerShell:
+   Copy-Item .env.example .env
+   Edite .env y escriba su usuario y contraseña de MySQL. Si root no tiene contraseña, deje DB_PASSWORD= vacío.
+5. Instale dependencias y levante la API:
+   npm install
+   npm start
+   Debe mostrar: API disponible en http://localhost:3001
+6. Abra OTRA terminal en frontend:
+   npm install
+   npm run dev
+7. Abra en el navegador la dirección indicada por Vite, normalmente:
+   http://localhost:5173
+8. Pruebe agregar, editar y eliminar. Los cambios se guardan en MySQL.
+
+Comprobación opcional del backend: abra http://localhost:3001/api/health.
+La API CRUD está en http://localhost:3001/api/estudiantes.
+
+B. EJECUTAR PAGINADOR (PHP + MYSQL + AJAX)
+1. Inicie Apache y MySQL desde XAMPP.
+2. Copie la carpeta paginador dentro de C:\xampp\htdocs\ . Debe quedar:
+   C:\xampp\htdocs\paginador\index.php
+3. En phpMyAdmin (http://localhost/phpmyadmin) importe paginador/create_table_empleado.sql.
+   El script crea la base empresa, la tabla empleado y siete registros de demostración.
+4. Abra paginador/conexion.php y ajuste host, usuario y contraseña de MySQL.
+5. Visite http://localhost/paginador/ .
+6. Debe aparecer el directorio y botones numerados. Al pulsar una página, AJAX solicita paginador.php?pagina=N y reemplaza las filas sin recargar la página completa.
+
+NOTA: El RAR entregado contiene los nombres de los archivos del ejercicio de paginador (create_table_empleado.sql, index.php, paginador.php, conexion.php, ajax.js y anim.gif). El contenido comprimido no pudo ser extraído en este entorno por tratarse de RAR5 sin herramienta de descompresión instalada. Por ello, el módulo PHP incluido es una implementación funcional reconstruida a partir de esa estructura y del propósito de paginación; no se afirma que sea una copia literal del código del RAR. Se incluye una hoja de estilos propia y no se necesita el GIF para el funcionamiento.
+
+CAPTURAS RECOMENDADAS
+Guarde evidencias en output/capturas/ con estos nombres:
+01_mysql_universidad.png
+02_backend_servidor.png
+03_frontend_lista.png
+04_crud_registro.png
+05_crud_edicion.png
+06_crud_eliminacion.png
+07_mysql_tabla_estudiantes.png
+08_php_paginador_pagina1.png
+09_php_paginador_pagina2.png
+10_mysql_tabla_empleado.png
+
+IMPORTANTE
+- No suba node_modules; se instalan con npm install.
+- No publique el archivo .env con contraseñas. Se entrega .env.example.
+- Los puertos 3001 y 5173 deben estar libres.
+- El paginador usa la base empresa separada del CRUD universidad.
